@@ -1,8 +1,42 @@
 const fetch = require("node-fetch");
 const { generateFromGoogle,getSystemPrompt,getResumeText } = require("../services/ai.services");
 
+const { HumanMessage, AIMessage } = require("@langchain/core/messages");
+const { runResumeAgent } = require("../services/rag/agent");
+
+const MAX_HISTORY = 10;
 
 const chatBotController = async (req, res) => {
+  const { messages } = req.body;
+  if (!messages || !Array.isArray(messages)) {
+    return res.status(400).json({ error: "messages array is required" });
+  }
+  try {
+    // Only keep user/assistant turns from the client; the system prompt is server-controlled
+    const history = messages
+      .filter(
+        (m) =>
+          (m.role === "user" || m.role === "assistant") &&
+          typeof m.content === "string" &&
+          m.content.trim()
+      )
+      .slice(-MAX_HISTORY)
+      .map((m) =>
+        m.role === "user"
+          ? new HumanMessage(m.content)
+          : new AIMessage(m.content)
+      );
+
+    const reply = await runResumeAgent(history);
+    res.json({ reply });
+  } catch (error) {
+    console.error("Chatbot error:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
+
+const chatBotController2 = async (req, res) => {
   const { messages } = req.body;
   if (!messages || !Array.isArray(messages)) {
     return res.status(400).json({ error: "messages array is required" });
@@ -53,6 +87,8 @@ const chatBotController = async (req, res) => {
   }
 };
 
+
+
 const googleAIController = async (req, res) => {
   try {
     const { question } = req.body;
@@ -66,7 +102,6 @@ const googleAIController = async (req, res) => {
     });
   }
 };
-
 
 
 module.exports = {

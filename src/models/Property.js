@@ -46,7 +46,9 @@ const avatarSchema = new mongoose.Schema(
 const agentSchema = new mongoose.Schema({
   avatar: { type: avatarSchema, default: () => ({}) },
   name: { type: String, required: true },
+  email: { type: String, default: "" },
   phone: { type: String, required: true },
+  role: { type: String, default: "agent" },
 });
 
 const propertySchema = new mongoose.Schema({
@@ -55,18 +57,28 @@ const propertySchema = new mongoose.Schema({
   size: { type: sizeSchema, required: true },
   title: { type: String, required: true, trim: true },
   slug: { type: String, required: true, trim: true },
+  description: { type: String, default: "" },
   type: { type: String, required: true },
   subType: { type: String, default: "" },
   status: { type: String, required: true },
   label: { type: String, default: "" },
   bedrooms: { type: Number, default: 0 },
   bathrooms: { type: Number, default: 0 },
+  balconies: { type: Number, default: 0 },
+  parking: { type: Number, default: 0 },
+  facing: { type: String, default: "" },
+  furnishing: { type: String, default: "" },
+  possessionStatus: { type: String, default: "" },
   amenities: { type: [String], default: [] },
   images: { type: [imageSchema], default: [] },
   agent: { type: agentSchema, required: true },
   views: { type: Number, default: 0 },
+  inquiries: { type: Number, default: 0 },
   isFeatured: { type: Boolean, default: false },
-  createdAt: { type: Date, default: Date.now },
+  isActive: { type: Boolean, default: true },
+  inventory: { type: [mongoose.Schema.Types.Mixed], default: [] },
+}, {
+  timestamps: true,
 });
 
 module.exports = mongoose.models.Property || mongoose.model("Property", propertySchema);

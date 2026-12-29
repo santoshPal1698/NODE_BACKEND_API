@@ -902,13 +902,14 @@
     },
     "/properties/{id}": {
       "get": {
-        "description": "",
+        "description": "Looks up a property by its exact slug or MongoDB ObjectId and returns similar listings from the same city and type.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "description": "Property slug (for example, mgr-princess-hilltop) or MongoDB ObjectId."
           },
           {
             "name": "authorization",
@@ -917,8 +918,7 @@
           }
         ],
         "responses": {
-          "200": { "description": "OK" },
-          "400": { "description": "Bad Request" },
+          "200": { "description": "Returns success, the property, and up to three related properties." },
           "401": { "description": "Unauthorized" },
           "404": { "description": "Not Found" }
         }

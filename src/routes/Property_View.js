@@ -17,18 +17,26 @@ const propertyFields = [
   "size",
   "title",
   "slug",
+  "description",
   "type",
   "subType",
   "status",
   "label",
   "bedrooms",
   "bathrooms",
+  "balconies",
+  "parking",
+  "facing",
+  "furnishing",
+  "possessionStatus",
   "amenities",
   "images",
   "agent",
   "views",
+  "inquiries",
   "isFeatured",
-  "createdAt",
+  "isActive",
+  "inventory",
 ];
 
 const sortableFields = {
@@ -205,27 +213,44 @@ router.get(["/properties-search/:key", "/properties/search/:key"],
   // checkAuth,
   (req, res, next) => {
     req.searchText = req.params.key;
+    console.log(`Searching properties with key: ${req.searchText}`);
     next();
   },
   getProperties
 );
 
-router.get("/properties/:id", async (req, res) => {
+
+router.get("/properties/:slugOrId", async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid property id",
-      });
-    }
-    const property = await Property.findById(req.params.id);
+    const slugOrId = req.params.slugOrId;
+    const propertyFilter = mongoose.isValidObjectId(slugOrId)
+      ? { _id: slugOrId }
+      : { slug: slugOrId };
+    const property = await Property.findOne(propertyFilter);
     if (!property) {
+      console.log(`Property with slug or id ${slugOrId} not found`);
       return res.status(404).json({
         success: false,
         message: "Property not found",
       });
     }
-    return res.status(200).json(property);
+
+    const related = await Property.find({
+      _id: { $ne: property._id },
+      type: property.type,
+      "location.city": property.location.city,
+      isActive: { $ne: false },
+    })
+      .select("price location size title slug type images")
+      .sort({ isFeatured: -1, createdAt: -1, _id: 1 })
+      .limit(3)
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      property,
+      related,
+    });
   } catch (error) {
     return sendError(res, error);
   }

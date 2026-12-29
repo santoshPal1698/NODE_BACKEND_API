@@ -638,7 +638,7 @@
         }
       }
     },
-    "/employee": {
+    "/properties": {
       "post": {
         "description": "",
         "parameters": [
@@ -653,33 +653,71 @@
             "schema": {
               "type": "object",
               "properties": {
-                "firstName": {
-                  "example": "String"
+                "price": {
+                  "type": "object",
+                  "properties": {
+                    "amount": { "type": "number" },
+                    "unit": { "type": "string" },
+                    "displayPrice": { "type": "string" },
+                    "negotiable": { "type": "boolean" }
+                  }
                 },
-                "lastName": {
-                  "example": "String"
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "state": { "type": "string" },
+                    "address": { "type": "string" },
+                    "locality": { "type": "string" },
+                    "city": { "type": "string" }
+                  }
                 },
-                "email_Id": {
-                  "example": "String"
+                "size": {
+                  "type": "object",
+                  "properties": {
+                    "area": { "type": "number" },
+                    "areaUnit": { "type": "string" },
+                    "displaySize": { "type": "string" }
+                  }
                 },
-                "phone_Number": {
-                  "example": "String"
+                "title": { "type": "string" },
+                "slug": { "type": "string" },
+                "type": { "type": "string" },
+                "subType": { "type": "string" },
+                "status": { "type": "string" },
+                "label": { "type": "string" },
+                "bedrooms": { "type": "integer" },
+                "bathrooms": { "type": "integer" },
+                "amenities": {
+                  "type": "array",
+                  "items": { "type": "string" }
                 },
-                "dob": {
-                  "example": "String"
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "public_id": { "type": "string" },
+                      "url": { "type": "string" },
+                      "caption": { "type": "string" },
+                      "isPrimary": { "type": "boolean" }
+                    }
+                  }
                 },
-                "education": {
-                  "example": "String"
+                "agent": {
+                  "type": "object",
+                  "properties": {
+                    "avatar": {
+                      "type": "object",
+                      "properties": {
+                        "url": { "type": "string" }
+                      }
+                    },
+                    "name": { "type": "string" },
+                    "phone": { "type": "string" }
+                  }
                 },
-                "company": {
-                  "example": "String"
-                },
-                "jobExperience": {
-                  "example": "String"
-                },
-                "salary": {
-                  "example": "String"
-                }
+                "views": { "type": "integer" },
+                "isFeatured": { "type": "boolean" }
               }
             }
           }
@@ -695,9 +733,7 @@
             "description": "Unauthorized"
           }
         }
-      }
-    },
-    "/get-all-employee": {
+      },
       "get": {
         "description": "",
         "parameters": [
@@ -710,6 +746,23 @@
             "name": "limit",
             "in": "query",
             "type": "string"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "type": "string",
+            "enum": ["title", "type", "status", "createdAt", "views", "isFeatured", "price.amount", "size.area"]
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "type": "string",
+            "enum": ["asc", "desc"]
           },
           {
             "name": "authorization",
@@ -733,46 +786,18 @@
         }
       }
     },
-    "/employee/{id}": {
+    "/get-all-properties": {
       "get": {
         "description": "",
         "parameters": [
           {
-            "name": "id",
-            "in": "path",
-            "required": true,
+            "name": "page",
+            "in": "query",
             "type": "string"
           },
           {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "patch": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
+            "name": "limit",
+            "in": "query",
             "type": "string"
           }
         ],
@@ -783,63 +808,24 @@
           "401": {
             "description": "Unauthorized"
           },
-          "404": {
-            "description": "Not Found"
+          "403": {
+            "description": "Forbidden"
           }
         }
-      },
-      "put": {
+      }
+    },
+    "/properties-query": {
+      "get": {
         "description": "",
         "parameters": [
           {
-            "name": "id",
-            "in": "path",
-            "required": true,
+            "name": "page",
+            "in": "query",
             "type": "string"
           },
           {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "firstName": {
-                  "example": "String"
-                },
-                "lastName": {
-                  "example": "String"
-                },
-                "phone_Number": {
-                  "example": "String"
-                },
-                "dob": {
-                  "example": "String"
-                },
-                "department": {
-                  "example": "String"
-                }
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      },
-      "delete": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
+            "name": "limit",
+            "in": "query",
             "type": "string"
           }
         ],
@@ -856,7 +842,7 @@
         }
       }
     },
-    "/employee-search/{key}": {
+    "/properties-search/{key}": {
       "get": {
         "description": "",
         "parameters": [
@@ -885,10 +871,16 @@
         }
       }
     },
-    "/employee-query": {
+    "/properties/search/{key}": {
       "get": {
         "description": "",
         "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
           {
             "name": "authorization",
             "in": "header",
@@ -905,6 +897,96 @@
           "500": {
             "description": "Internal Server Error"
           }
+        }
+      }
+    },
+    "/properties/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "Bad Request" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not Found" }
+        }
+      },
+      "patch": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "Bad Request" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not Found" }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "Bad Request" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not Found" }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "Bad Request" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "Not Found" }
         }
       }
     },

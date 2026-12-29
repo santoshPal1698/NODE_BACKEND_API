@@ -15,7 +15,7 @@ const studentRouter  = require("./src/routes/student");
 const portfolioRouter = require("./src/routes/myportfolio_View");
 const GenAIRouter    = require("./src/GenrativeAi-Features/Routes/ai.routes");
 const RegisterRouter = require("./src/routes/Register");
-const EmployeeRouter = require("./src/routes/employee_view");
+const PropertyRouter = require("./src/routes/Property_View");
 const aut2FaRouter   = require("./src/Auth2Fa/Routes/auth2fa_view");
 
 const helmet     = require("helmet");
@@ -103,7 +103,7 @@ app.get("/api/v1/rate-limit-status", getRateLimitStatus);
 app.use("/api/v1", rateLimiter);
 
 // ─── App routes ──────────────────────────────────────────────────────────────
-app.use("/api/v1",RegisterRouter,aut2FaRouter,portfolioRouter,GenAIRouter,cutomerRouter,EmployeeRouter,studentRouter);
+app.use("/api/v1",RegisterRouter,aut2FaRouter,portfolioRouter,GenAIRouter,cutomerRouter,PropertyRouter,studentRouter);
 
 // ─── Swagger UI ──────────────────────────────────────────────────────────────
 app.use("/", swaggerUi.serve, swaggerUi.setup(swaggerDocument, swaggerOptions));

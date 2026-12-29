@@ -289,12 +289,12 @@ async function updateProperty(req, res) {
   }
 }
 
-router.patch("/properties/:id", checkAuth, updateProperty);
-router.put("/properties/:id", checkAuth, updateProperty);
+router.patch("/properties/:id", updateProperty);
+router.put("/properties/:id", updateProperty);
 
 
 
-router.delete("/properties/:id", checkAuth, async (req, res) => {
+router.delete("/properties/:id", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({
